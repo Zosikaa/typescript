@@ -4,4 +4,15 @@ Zdefiniuj typ Przeksztalcenie opisujący funkcję przyjmującą number i zwracaj
 
 */
 
-function Przeksztalcenie(liczba: number) =>
+type Przeksztalcenie = (liczba: number) => number;
+
+const zastosuj = (liczba: number, funkcja: Przeksztalcenie): number =>
+{
+    return funkcja(liczba)
+}
+
+const podwojenie = zastosuj(5, x => x * 2)
+const kwadrat = zastosuj(3, x => x * x )
+
+console.log("Podwojenie 5: ", podwojenie)
+console.log("Kwadrat 3: ", kwadrat)
